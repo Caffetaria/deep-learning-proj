@@ -1,0 +1,26 @@
+dataset_root: /path/to/msspl/BCR
+extensions: [".exr", ".hdr"]
+
+# Adapt these regexes to your local BCR naming.
+# Required named groups:
+# - noisy: scene, frame, spp
+# - target: scene, frame
+# - albedo/normal: scene, frame (optional spp)
+matchers:
+  - role: noisy
+    regex: '^(?P<scene>[^/]+)/(?P<frame>[^/]+)_spp(?P<spp>\d+)_(?:rgb|beauty|color)\.(?:exr|hdr)$'
+  - role: target
+    regex: '^(?P<scene>[^/]+)/(?P<frame>[^/]+)_spp4000_(?:rgb|beauty|color)\.(?:exr|hdr)$'
+  - role: albedo
+    regex: '^(?P<scene>[^/]+)/(?P<frame>[^/]+?)(?:_spp(?P<spp>\d+))?_albedo\.(?:exr|hdr)$'
+  - role: normal
+    regex: '^(?P<scene>[^/]+)/(?P<frame>[^/]+?)(?:_spp(?P<spp>\d+))?_normal\.(?:exr|hdr)$'
+
+train_spp_values: [1, 2, 4, 8, 12, 16, 32, 64, 250, 1000]
+output_manifest: manifests/bcr_manifest.csv
+
+export_split: manifests/bcr_scene_split.json
+split:
+  train_ratio: 0.7
+  val_ratio: 0.15
+  seed: 42

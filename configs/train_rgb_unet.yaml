@@ -1,0 +1,39 @@
+seed: 42
+
+experiment:
+  name: exp_a_rgb_unet
+  output_dir: runs
+
+data:
+  dataset_root: /path/to/msspl/BCR
+  manifest_path: manifests/bcr_manifest.csv
+  split_path: manifests/bcr_scene_split.json
+  split:
+    train_ratio: 0.7
+    val_ratio: 0.15
+    seed: 42
+  use_aux_features: false
+  log_space: true
+  patch_size: 128
+  samples_per_image: 4
+  augment: true
+  num_workers: 4
+
+model:
+  name: unet
+  base_channels: 48
+  depth: 4
+
+train:
+  epochs: 80
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 5
+  amp: true
+  loss: l1
+
+eval:
+  tile_size: 256
+  tile_overlap: 32
+  metric_clamp: [0.0, 1.0]

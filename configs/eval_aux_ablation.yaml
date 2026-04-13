@@ -1,0 +1,23 @@
+dataset_root: /path/to/msspl/BCR
+manifest_path: manifests/bcr_manifest.csv
+split_path: manifests/bcr_scene_split.json
+output_dir: runs/eval_aux_ablation
+
+models:
+  - name: rgb_only
+    checkpoint: runs/exp_a_rgb_unet/checkpoints/best.pt
+    model_name: unet
+    use_aux_features: false
+    log_space: true
+  - name: rgb_plus_aux
+    checkpoint: runs/exp_b_rgb_aux_unet/checkpoints/best.pt
+    model_name: unet
+    use_aux_features: true
+    log_space: true
+
+spp_values: [1, 2, 4, 8]
+include_oidn: false
+tile_size: 256
+tile_overlap: 32
+metric_clamp: [0.0, 1.0]
+num_figures: 12
